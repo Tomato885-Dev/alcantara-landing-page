@@ -7,23 +7,10 @@
    days: en qué días toca cada artista */
 const LINEUP = [
   { name: 'KIDD VOODOO', size: 'xl', days: [1] },
-  { name: 'HEADLINER DOS', size: 'xl', days: [2] },
-  { name: 'HEADLINER TRES', size: 'xl', days: [3] },
-  { name: 'Artista Mayor A', size: 'l', days: [1] },
-  { name: 'Artista Mayor B', size: 'l', days: [1, 2] },
-  { name: 'Artista Mayor C', size: 'l', days: [2] },
-  { name: 'Artista Mayor D', size: 'l', days: [3] },
-  { name: 'Banda Media E', size: 'm', days: [1] },
-  { name: 'Banda Media F', size: 'm', days: [2] },
-  { name: 'Banda Media G', size: 'm', days: [3] },
-  { name: 'Banda Media H', size: 'm', days: [1, 3] },
-  { name: 'Banda Media I', size: 'm', days: [2] },
-  { name: 'Emergente J', size: 's', days: [1] },
-  { name: 'Emergente K', size: 's', days: [2] },
-  { name: 'Emergente L', size: 's', days: [3] },
-  { name: 'Emergente M', size: 's', days: [1] },
-  { name: 'Emergente N', size: 's', days: [2] },
-  { name: 'Emergente O', size: 's', days: [3] },
+  { name: 'PAILITA',     size: 'xl', days: [2] },
+  { name: 'JERE KLEIN',  size: 'l',  days: [1] },
+  { name: 'KATTEYES',    size: 'l',  days: [2] },
+  { name: 'STANDLY',     size: 'l',  days: [3] },
 ];
 
 const poster = document.getElementById('poster');
@@ -109,11 +96,28 @@ const GALLERY = Array.from({ length: GALLERY_COUNT }, (_, i) =>
 );
 
 const galleryGrid = document.getElementById('galleryGrid');
-if (galleryGrid) {
-  galleryGrid.innerHTML = GALLERY
-    .map((src, i) => `<button class="g-item" style="background-image:url('${src}')" data-index="${i}" aria-label="Ver foto ${i + 1}"></button>`)
-    .join('');
+const galleryMore = document.getElementById('galleryMore');
+const GALLERY_BATCH = 48; // cuántas se muestran por tanda (rendimiento)
+let gShown = 0;
+
+function gItem(src, i) {
+  return `<button class="g-item" data-index="${i}" aria-label="Ver foto ${i + 1}">` +
+    `<img src="${src}" alt="Foto del festival ${i + 1}" loading="lazy" decoding="async"></button>`;
 }
+function gShowMore() {
+  if (!galleryGrid) return;
+  const html = GALLERY.slice(gShown, gShown + GALLERY_BATCH)
+    .map((src, k) => gItem(src, gShown + k)).join('');
+  galleryGrid.insertAdjacentHTML('beforeend', html);
+  gShown = Math.min(gShown + GALLERY_BATCH, GALLERY.length);
+  if (galleryMore) {
+    const left = GALLERY.length - gShown;
+    galleryMore.hidden = left <= 0;
+    galleryMore.textContent = `Ver más fotos (${left} restantes)`;
+  }
+}
+if (galleryGrid) gShowMore();
+if (galleryMore) galleryMore.addEventListener('click', gShowMore);
 
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
