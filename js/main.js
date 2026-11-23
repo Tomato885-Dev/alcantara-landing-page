@@ -103,7 +103,7 @@ document.getElementById('accordion').addEventListener('click', e => {
 /* ---- 6. Galería + lightbox ----
    Las fotos viven en assets/img/gallery/ numeradas 01.jpg, 02.jpg, ...
    Para AGREGAR más: sube el archivo a esa carpeta y sube GALLERY_COUNT. */
-const GALLERY_COUNT = 35;
+const GALLERY_COUNT = 667;
 const GALLERY = Array.from({ length: GALLERY_COUNT }, (_, i) =>
   `assets/img/gallery/${String(i + 1).padStart(2, '0')}.jpg`
 );
