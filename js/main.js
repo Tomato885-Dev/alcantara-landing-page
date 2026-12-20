@@ -27,17 +27,10 @@ function renderPoster(day) {
 }
 renderPoster('all');
 
-/* ---- 2. Tabs por día ---- */
-document.getElementById('dayTabs').addEventListener('click', e => {
-  const tab = e.target.closest('.day-tab');
-  if (!tab) return;
-  document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('is-active'));
-  tab.classList.add('is-active');
-  renderPoster(tab.dataset.day);
-});
+/* ---- 2. (Festival de un día: sin pestañas por día) ---- */
 
 /* ---- 3. Countdown ---- */
-const TARGET = new Date('2026-03-13T13:00:00').getTime();
+const TARGET = new Date('2027-09-04T12:00:00').getTime();
 const cd = {
   d: document.getElementById('cd-days'),
   h: document.getElementById('cd-hours'),
@@ -174,3 +167,21 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
 }, { threshold: 0.12 });
 toReveal.forEach(el => io.observe(el));
+
+/* ---- 8. Botón fijo de compra (móvil): aparece al bajar del hero, se oculta en Entradas ---- */
+const buySticky = document.querySelector('.buy-sticky');
+const heroEl = document.getElementById('inicio');
+const ticketsEl = document.getElementById('entradas');
+function toggleBuy() {
+  if (!buySticky) return;
+  const pastHero = window.scrollY > (heroEl ? heroEl.offsetHeight * 0.6 : 500);
+  let ticketsVisible = false;
+  if (ticketsEl) {
+    const r = ticketsEl.getBoundingClientRect();
+    ticketsVisible = r.top < window.innerHeight && r.bottom > 0;
+  }
+  buySticky.classList.toggle('is-shown', pastHero && !ticketsVisible);
+}
+window.addEventListener('scroll', toggleBuy, { passive: true });
+window.addEventListener('resize', toggleBuy);
+toggleBuy();

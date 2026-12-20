@@ -249,3 +249,20 @@ img { max-width: 100%; display: block; }
   .footer__cta h2 { font-size: clamp(2.4rem, 13vw, 3.6rem); }
   .footer__social { gap: 16px; }
 }
+
+/* ===== Botón fijo de compra (solo móvil) ===== */
+.buy-sticky { display: none; }
+@media (max-width: 640px) {
+  .buy-sticky {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90;
+    padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    background: var(--lime); color: var(--bg);
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; letter-spacing: 0.06em;
+    text-decoration: none; border-radius: 3px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    transform: translateY(140%); opacity: 0; pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  .buy-sticky.is-shown { transform: translateY(0); opacity: 1; pointer-events: auto; }
+}
