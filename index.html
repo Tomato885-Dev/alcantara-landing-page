@@ -30,6 +30,9 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- ===== Intro VHS: "prender la cinta" al entrar ===== -->
+  <div class="vhs-intro" id="vhsIntro" aria-hidden="true"><span>▶ PLAY</span></div>
+
   <!-- ===== Capa VHS global (scanlines por CSS + barra de tracking) ===== -->
   <div class="vhs-roll" aria-hidden="true"></div>
 
@@ -54,12 +57,11 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="inicio">
-    <div class="hero__media" id="heroMedia">
-      <div class="hero__slide is-active" style="background-image:url('assets/img/live-03.jpg')"></div>
-      <div class="hero__slide" style="background-image:url('assets/img/live-01.jpg')"></div>
-      <div class="hero__slide" style="background-image:url('assets/img/crowd.jpg')"></div>
-      <div class="hero__slide" style="background-image:url('assets/img/live-02.jpg')"></div>
-      <div class="hero__slide" style="background-image:url('assets/img/stage.jpg')"></div>
+    <div class="hero__media" id="heroMedia" style="background-image:url('assets/video/hero-poster.jpg')">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg">
+        <source src="assets/video/hero.webm" type="video/webm" />
+        <source src="assets/video/hero.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="hero__scrim"></div>
 

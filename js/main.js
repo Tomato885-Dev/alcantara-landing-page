@@ -186,18 +186,28 @@ window.addEventListener('scroll', toggleBuy, { passive: true });
 window.addEventListener('resize', toggleBuy);
 toggleBuy();
 
-/* ---- 9. Capa VHS: "video de fondo" (slideshow) + timecode de cámara ---- */
+/* ---- 9. Capa VHS: video de fondo + intro + timecode de cámara ---- */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Slideshow del hero: crossfade entre fotos reales = sensación de metraje VHS
-const heroSlides = Array.from(document.querySelectorAll('.hero__slide'));
-if (heroSlides.length > 1 && !reducedMotion) {
-  let hi = 0;
-  setInterval(() => {
-    heroSlides[hi].classList.remove('is-active');
-    hi = (hi + 1) % heroSlides.length;
-    heroSlides[hi].classList.add('is-active');
-  }, 4800);
+// Video de fondo del hero (metraje real con capa VHS encima)
+const heroVideo = document.getElementById('heroVideo');
+if (heroVideo) {
+  if (reducedMotion) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  } else {
+    // Algunos navegadores exigen llamar play() tras cargar
+    const tryPlay = () => { const p = heroVideo.play(); if (p) p.catch(() => {}); };
+    heroVideo.addEventListener('canplay', tryPlay, { once: true });
+    tryPlay();
+  }
+}
+
+// Intro VHS "prender la cinta": se retira tras la animación
+const vhsIntro = document.getElementById('vhsIntro');
+if (vhsIntro) {
+  if (reducedMotion) vhsIntro.classList.add('is-done');
+  else setTimeout(() => vhsIntro.classList.add('is-done'), 1600);
 }
 
 // Timecode de cámara (corre desde que carga la página)
