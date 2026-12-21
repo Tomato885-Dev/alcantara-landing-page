@@ -61,6 +61,8 @@ window.addEventListener('scroll', () => nav.classList.toggle('is-scrolled', wind
 function setMenu(open) {
   navLinks.classList.toggle('is-open', open);
   navOverlay.classList.toggle('is-open', open);
+  nav.classList.toggle('menu-open', open); // evita que el backdrop-filter rompa el panel fijo
+  document.body.classList.toggle('menu-open', open); // oculta el botón fijo mientras el menú está abierto
   burger.classList.toggle('is-open', open);
   burger.setAttribute('aria-expanded', String(open));
   burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
