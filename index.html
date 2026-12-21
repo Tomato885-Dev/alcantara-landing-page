@@ -26,10 +26,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- ===== Capa VHS global (scanlines por CSS + barra de tracking) ===== -->
+  <div class="vhs-roll" aria-hidden="true"></div>
+
   <!-- ===== NAV ===== -->
   <header class="nav" id="nav">
     <div class="nav__inner">
@@ -51,8 +54,23 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="inicio">
-    <div class="hero__media" style="background-image:url('assets/img/live-03.jpg')"></div>
+    <div class="hero__media" id="heroMedia">
+      <div class="hero__slide is-active" style="background-image:url('assets/img/live-03.jpg')"></div>
+      <div class="hero__slide" style="background-image:url('assets/img/live-01.jpg')"></div>
+      <div class="hero__slide" style="background-image:url('assets/img/crowd.jpg')"></div>
+      <div class="hero__slide" style="background-image:url('assets/img/live-02.jpg')"></div>
+      <div class="hero__slide" style="background-image:url('assets/img/stage.jpg')"></div>
+    </div>
     <div class="hero__scrim"></div>
+
+    <!-- HUD estilo cámara VHS -->
+    <div class="vhs-hud" aria-hidden="true">
+      <span class="vhs-hud__play">▶ PLAY</span>
+      <span class="vhs-hud__date">SÁB 04 SEP 2027</span>
+      <span class="vhs-hud__rec"><i class="vhs-dot"></i>REC</span>
+      <span class="vhs-hud__tc" id="vhsTC">0:00:00</span>
+    </div>
+
     <div class="hero__content">
       <p class="hero__kicker"><span class="dot"></span>SÁBADO 4 SEPTIEMBRE 2027 — COLEGIO DEL VERBO DIVINO</p>
       <h1 class="hero__title"><img class="hero__logo" src="assets/img/logo.webp" alt="Festival Alcántara" /></h1>
@@ -125,8 +143,8 @@
     <div class="exp-grid">
       <article class="exp-card exp-card--tall" style="background-image:url('assets/img/live-02.jpg')">
         <div class="exp-card__body">
-          <h3>4 escenarios</h3>
-          <p>Rock, electrónica, urbano y emergentes durante tres días sin parar.</p>
+          <h3>Música en vivo</h3>
+          <p>Rock, urbano, electrónica y artistas emergentes durante toda la jornada.</p>
         </div>
       </article>
       <article class="exp-card" style="background-image:url('assets/img/crowd.jpg')">

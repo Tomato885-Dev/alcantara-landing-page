@@ -185,3 +185,31 @@ function toggleBuy() {
 window.addEventListener('scroll', toggleBuy, { passive: true });
 window.addEventListener('resize', toggleBuy);
 toggleBuy();
+
+/* ---- 9. Capa VHS: "video de fondo" (slideshow) + timecode de cámara ---- */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Slideshow del hero: crossfade entre fotos reales = sensación de metraje VHS
+const heroSlides = Array.from(document.querySelectorAll('.hero__slide'));
+if (heroSlides.length > 1 && !reducedMotion) {
+  let hi = 0;
+  setInterval(() => {
+    heroSlides[hi].classList.remove('is-active');
+    hi = (hi + 1) % heroSlides.length;
+    heroSlides[hi].classList.add('is-active');
+  }, 4800);
+}
+
+// Timecode de cámara (corre desde que carga la página)
+const vhsTC = document.getElementById('vhsTC');
+if (vhsTC) {
+  const start = Date.now();
+  const renderTC = () => {
+    const t = Math.floor((Date.now() - start) / 1000);
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    vhsTC.textContent = `${h}:${pad(m)}:${pad(t % 60)}`;
+  };
+  renderTC();
+  setInterval(renderTC, 1000);
+}
