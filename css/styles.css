@@ -274,6 +274,22 @@ img { max-width: 100%; display: block; }
   .footer__social { gap: 16px; }
 }
 
+/* ===== Ajustes finos para teléfono ===== */
+@media (max-width: 560px) {
+  /* INFO: grilla 2x2 compacta en vez de una columna muy alta */
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .info-card { padding: 20px 15px; }
+  .info-card__n { font-size: 1.45rem; margin-bottom: 6px; }
+  .info-card p { font-size: 0.82rem; line-height: 1.4; }
+
+  /* Sponsors más ordenados */
+  .sponsors__row { gap: 18px 26px; }
+  .sponsors__row span { font-size: 1.2rem; }
+
+  /* Un poco menos de aire para que no haya tanto scroll vacío */
+  .section__head { margin-bottom: 32px; }
+}
+
 /* ===== Botón fijo de compra (solo móvil) ===== */
 .buy-sticky { display: none; }
 @media (max-width: 640px) {

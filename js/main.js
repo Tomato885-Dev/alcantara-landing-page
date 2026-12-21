@@ -183,15 +183,18 @@ toReveal.forEach(el => io.observe(el));
 const buySticky = document.querySelector('.buy-sticky');
 const heroEl = document.getElementById('inicio');
 const ticketsEl = document.getElementById('entradas');
+const footerEl = document.getElementById('contacto');
+function inView(el, margin = 0) {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.top < window.innerHeight * (1 - margin) && r.bottom > 0;
+}
 function toggleBuy() {
   if (!buySticky) return;
   const pastHero = window.scrollY > (heroEl ? heroEl.offsetHeight * 0.6 : 500);
-  let ticketsVisible = false;
-  if (ticketsEl) {
-    const r = ticketsEl.getBoundingClientRect();
-    ticketsVisible = r.top < window.innerHeight && r.bottom > 0;
-  }
-  buySticky.classList.toggle('is-shown', pastHero && !ticketsVisible);
+  // Se oculta cuando Entradas o el footer (que ya tienen botón) están a la vista
+  const hide = inView(ticketsEl) || inView(footerEl, 0.12);
+  buySticky.classList.toggle('is-shown', pastHero && !hide);
 }
 window.addEventListener('scroll', toggleBuy, { passive: true });
 window.addEventListener('resize', toggleBuy);
