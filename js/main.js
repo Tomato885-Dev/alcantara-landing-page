@@ -200,17 +200,40 @@ toggleBuy();
 /* ---- 9. Capa VHS: video de fondo + intro + timecode de cámara ---- */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Video de fondo del hero (metraje real con capa VHS encima)
+// Video de fondo del hero: se carga DESPUÉS de que la página esté lista
+// (mientras tanto se ve el póster) para que el sitio abra rápido.
 const heroVideo = document.getElementById('heroVideo');
-if (heroVideo) {
-  if (reducedMotion) {
-    heroVideo.removeAttribute('autoplay');
-    heroVideo.pause();
-  } else {
-    // Algunos navegadores exigen llamar play() tras cargar
+if (heroVideo && !reducedMotion) {
+  const startVideo = () => {
+    if (heroVideo.dataset.src && !heroVideo.getAttribute('src')) {
+      heroVideo.setAttribute('src', heroVideo.dataset.src);
+    }
+    heroVideo.load();
     const tryPlay = () => { const p = heroVideo.play(); if (p) p.catch(() => {}); };
     heroVideo.addEventListener('canplay', tryPlay, { once: true });
     tryPlay();
+  };
+  if (document.readyState === 'complete') startVideo();
+  else window.addEventListener('load', startVideo, { once: true });
+}
+
+// Fondos de foto en secciones: se cargan al acercarse (no frenan la carga inicial)
+const bgSections = document.querySelectorAll('.section--bg[data-bg]');
+if (bgSections.length) {
+  const applyBg = (el) => {
+    const abs = new URL(el.dataset.bg, document.baseURI).href; // URL absoluta (evita resolución relativa al CSS)
+    el.style.setProperty('--sec-img', `url("${abs}")`);
+    const img = new Image();
+    img.onload = img.onerror = () => el.classList.add('bg-ready');
+    img.src = abs;
+  };
+  if ('IntersectionObserver' in window) {
+    const bgio = new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => { if (en.isIntersecting) { applyBg(en.target); obs.unobserve(en.target); } });
+    }, { rootMargin: '300px 0px' });
+    bgSections.forEach(s => bgio.observe(s));
+  } else {
+    bgSections.forEach(applyBg);
   }
 }
 

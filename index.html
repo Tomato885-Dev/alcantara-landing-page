@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -58,10 +58,7 @@
   <!-- ===== HERO ===== -->
   <section class="hero" id="inicio">
     <div class="hero__media" id="heroMedia" style="background-image:url('assets/video/hero-poster.jpg')">
-      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg">
-        <source src="assets/video/hero.webm" type="video/webm" />
-        <source src="assets/video/hero.mp4" type="video/mp4" />
-      </video>
+      <video class="hero__video" id="heroVideo" muted loop playsinline preload="none" poster="assets/video/hero-poster.jpg" data-src="assets/video/hero.mp4"></video>
     </div>
     <div class="hero__scrim"></div>
 
@@ -100,7 +97,7 @@
   </div>
 
   <!-- ===== LINEUP ===== -->
-  <section class="section lineup" id="lineup">
+  <section class="section lineup section--bg" id="lineup" data-bg="assets/img/bg/bg-lineup.jpg">
     <div class="section__head">
       <span class="eyebrow">01 — Cartel</span>
       <h2 class="section__title">LINE-UP</h2>
@@ -111,7 +108,7 @@
   </section>
 
   <!-- ===== INFO ===== -->
-  <section class="section info" id="info">
+  <section class="section info section--bg" id="info" data-bg="assets/img/bg/bg-info.jpg">
     <div class="section__head">
       <span class="eyebrow">02 — Lo esencial</span>
       <h2 class="section__title">INFO</h2>
@@ -194,7 +191,7 @@
   </div>
 
   <!-- ===== ENTRADAS ===== -->
-  <section class="section tickets" id="entradas">
+  <section class="section tickets section--bg" id="entradas" data-bg="assets/img/bg/bg-tickets.jpg">
     <div class="section__head">
       <span class="eyebrow">05 — Asegura tu lugar</span>
       <h2 class="section__title">ENTRADAS</h2>
@@ -240,7 +237,7 @@
   </section>
 
   <!-- ===== FAQ ===== -->
-  <section class="section faq" id="faq">
+  <section class="section faq section--bg" id="faq" data-bg="assets/img/bg/bg-faq.jpg">
     <div class="section__head">
       <span class="eyebrow">06 — Dudas</span>
       <h2 class="section__title">PREGUNTAS FRECUENTES</h2>
