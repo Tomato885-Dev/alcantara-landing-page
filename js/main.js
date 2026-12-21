@@ -112,6 +112,17 @@ function gShowMore() {
 if (galleryGrid) gShowMore();
 if (galleryMore) galleryMore.addEventListener('click', gShowMore);
 
+// Scroll infinito: al acercarse al final, carga la siguiente tanda sola
+if (galleryGrid && 'IntersectionObserver' in window) {
+  const sentinel = galleryMore ? galleryMore.parentElement : null;
+  if (sentinel) {
+    const gio = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting && gShown < GALLERY.length) gShowMore(); });
+    }, { rootMargin: '500px 0px' });
+    gio.observe(sentinel);
+  }
+}
+
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
 const lbCounter = document.getElementById('lbCounter');
