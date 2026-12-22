@@ -207,19 +207,38 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 // Video de fondo del hero: se carga DESPUÉS de que la página esté lista
 // (mientras tanto se ve el póster) para que el sitio abra rápido.
+// Se reproduce SIEMPRE, incluso con "reducir movimiento"/efectos desactivados,
+// y si el navegador bloquea el autoplay, arranca al primer gesto del usuario.
 const heroVideo = document.getElementById('heroVideo');
-if (heroVideo && !reducedMotion) {
+if (heroVideo) {
+  let started = false;
+  const gestures = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'];
+  const playOnGesture = () => {
+    heroVideo.play().catch(() => {});
+    gestures.forEach(ev => window.removeEventListener(ev, playOnGesture));
+  };
+  const tryPlay = () => {
+    const pr = heroVideo.play();
+    if (pr && pr.catch) pr.catch(() => {
+      // autoplay bloqueado: reintentar en cuanto el usuario interactúe
+      gestures.forEach(ev => window.addEventListener(ev, playOnGesture, { passive: true }));
+    });
+  };
   const startVideo = () => {
+    if (started) return;
+    started = true;
     if (heroVideo.dataset.src && !heroVideo.getAttribute('src')) {
       heroVideo.setAttribute('src', heroVideo.dataset.src);
     }
     heroVideo.load();
-    const tryPlay = () => { const p = heroVideo.play(); if (p) p.catch(() => {}); };
     heroVideo.addEventListener('canplay', tryPlay, { once: true });
+    heroVideo.addEventListener('loadeddata', tryPlay, { once: true });
     tryPlay();
   };
   if (document.readyState === 'complete') startVideo();
   else window.addEventListener('load', startVideo, { once: true });
+  // Respaldo: si por algún motivo 'load' no dispara, arranca igual
+  setTimeout(startVideo, 3000);
 }
 
 // Fondos de foto en secciones: se cargan al acercarse (no frenan la carga inicial)
